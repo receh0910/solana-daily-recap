@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Daily Recap — Today's Solana market, in plain words</title>
+<meta name="description" content="One click builds today's Solana market recap from live CoinGecko data, plus a new-token radar with an onchain safety verdict per token.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">☀️</div>
+    <div>
+      <h1>Solana Daily Recap</h1>
+      <p class="tag">One click. Today's Solana market, in plain words — from live CoinGecko data.</p>
+    </div>
+  </div>
+  <div class="key-pill" id="keyPill" title="CoinGecko API key status">No API key — free data mode</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Today's recap</h2>
+    <p class="hint">Free CoinGecko data works with no key. Add your complimentary Analyst key in Settings to unlock onchain data (new pools, trending pools).</p>
+    <div class="search-row">
+      <button class="btn-primary" id="buildBtn">☀️ Build today's recap</button>
+      <button class="btn hidden" id="copyBtn">📋 Copy as X thread</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="muted" id="recapMeta"></p>
+  </section>
+
+  <section class="card hidden" id="recapCard">
+    <h2 id="recapTitle">Recap</h2>
+    <div class="kv" id="headlineKv"></div>
+
+    <h3>In plain words</h3>
+    <div class="memo" id="narrative"></div>
+
+    <div class="grid">
+      <div>
+        <h3>🟢 Top gainers — Solana, 24h</h3>
+        <table id="gainersTable"></table>
+        <p class="src">Source: <a href="https://www.coingecko.com/en/categories/solana-ecosystem" target="_blank" rel="noopener">CoinGecko — Solana Ecosystem</a></p>
+      </div>
+      <div>
+        <h3>🔴 Top losers — Solana, 24h</h3>
+        <table id="losersTable"></table>
+        <p class="src">Source: <a href="https://www.coingecko.com/en/categories/solana-ecosystem" target="_blank" rel="noopener">CoinGecko — Solana Ecosystem</a></p>
+      </div>
+    </div>
+
+    <h3>🔥 Trending Solana coins</h3>
+    <div id="trendingList" class="chips"></div>
+    <p class="src">Source: <a href="https://www.coingecko.com/en/trending-crypto" target="_blank" rel="noopener">CoinGecko trending</a></p>
+
+    <h3>🆕 New pools — Solana</h3>
+    <div id="poolsBox"></div>
+    <p class="src">Source: <a href="https://www.coingecko.com/en/chains/solana" target="_blank" rel="noopener">CoinGecko Onchain — Solana pools</a></p>
+
+    <h3>📊 Volume shift</h3>
+    <div class="kv" id="volumeKv"></div>
+    <p class="src">Source: <a href="https://www.coingecko.com/en/global-charts" target="_blank" rel="noopener">CoinGecko — global market data</a></p>
+
+    <h3>🧵 X thread preview</h3>
+    <div id="threadPreview"></div>
+  </section>
+
+  <section class="card">
+    <h2>🛰️ Radar Token Baru</h2>
+    <p class="hint">Satu klik: token Solana yang pool-nya baru dibuat &lt;24 jam dan lolos filter kualitas (likuiditas ≥ $5K, volume 24j ≥ $1K, GT Score ≥75). Tiap baris punya vonis AMAN / HATI-HATI / HINDARI dari data onchain — tanpa connect wallet, tanpa tempel alamat, tanpa signup. Bukan saran investasi: token baru sangat berisiko, sebagian besar gagal dalam hitungan hari.</p>
+    <div class="search-row">
+      <button class="btn-primary" id="radarBtn">🔍 Cari token baru hari ini</button>
+    </div>
+    <p class="status" id="radarStatus" aria-live="polite"></p>
+    <div id="radarBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>Settings — CoinGecko API key (optional)</h2>
+    <p class="hint">Your key is stored only in this browser's localStorage. It is never sent anywhere except to CoinGecko's API, and never leaves this page. Without a key, the recap still works — the onchain section simply says so honestly.</p>
+    <div class="key-row">
+      <input type="password" id="apiKey" placeholder="Paste your CoinGecko API key (optional)" autocomplete="off">
+      <button class="btn" id="saveKey">Save key</button>
+      <button class="btn" id="testKey">Test key</button>
+      <button class="btn danger" id="clearKey">Remove key</button>
+    </div>
+    <p class="status" id="keyStatus"></p>
+  </section>
+
+  <p class="muted">Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Built for the Long Tail Hackathon on Solana (1–15 Dec 2026) · A research tool, not financial advice. Do your own research.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
