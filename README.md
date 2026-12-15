@@ -4,6 +4,9 @@ One click builds today's Solana market recap from live CoinGecko data — top ga
 
 Built for the **Long Tail Hackathon on Solana** (CoinGecko API × Superteam), track **Analytics, Data & Media**. A separate project from [DD Lens](https://github.com/receh0910/dd-lens-solana) (AI Agents track): different repo, different product, different demo.
 
+- **Live demo:** https://receh0910.github.io/solana-daily-recap/
+- **Demo video (1 min 8 s, ≤3 min):** https://youtu.be/I_FiimMQ0I8 (Unlisted, live recording of the real app: build today's recap, Radar Token Baru verdicts, copy-as-X-thread)
+
 ![Landing](screenshots/landing.png)
 
 ## What it does
@@ -110,7 +113,7 @@ Data by [CoinGecko API](https://www.coingecko.com/en/api). Every section carries
 | CoinGecko data at work | 9 | 8 endpoints incl. the Analyst-exclusive megafilter; data IS the product; every figure sourced + linked; verdicts computed from onchain data. |
 | Execution | 8 | Works end-to-end live (node + real browser, both modes); 429 retry; fallback paths tested; keyless new_pools behaviour is intermittent (handled, not hidden). |
 | Solana integration | 9 | Everything is Solana ecosystem / Solana onchain. |
-| Design & demo | 8 | Clean dark UI, mobile works, thread preview with char counts, radar table with verdict badges; demo video not made yet (separate step). |
+| Design & demo | 8 | Clean dark UI, mobile works, thread preview with char counts, radar table with verdict badges; demo video is a 1:08 live recording of the running app (link at top). |
 | **Overall** | **~8.6/10** | Above the 7/10 gate. Radar lifted Usefulness 8 → 9. |
 
 ## License
